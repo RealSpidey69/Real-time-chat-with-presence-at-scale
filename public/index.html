@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Current · Chat</title>
+    <link href="/style.css" rel="stylesheet" />
+  </head>
+  <body>
+    <form id="auth">
+      <div class="brand"><i>≈</i> Current</div>
+      <h1>Welcome</h1>
+      <p>Sign in or create an account to join the conversation.</p>
+      <label
+        >Username<input
+          name="name"
+          required
+          pattern="[a-z][a-z0-9_\-]{1,23}"
+          placeholder="e.g. river"
+          autocomplete="username"
+      /></label>
+      <small
+        >2–24 lowercase letters, digits, _ or - . Start with a letter.</small
+      >
+      <label
+        >Password<input
+          name="password"
+          required
+          type="password"
+          minlength="8"
+          maxlength="128"
+          placeholder="At least 8 characters"
+          autocomplete="current-password"
+      /></label>
+      <button value="login">Sign in</button
+      ><button value="register" class="light">Create account</button>
+      <div role="alert"></div>
+    </form>
+    <div id="chat" hidden>
+      <aside>
+        <div class="brand"><i>≈</i> Current</div>
+        <div class="directory">
+          <h3>Rooms <button id="add" title="Create room">＋</button></h3>
+          <nav id="rooms"></nav>
+          <h3>Direct messages</h3>
+          <nav id="people"></nav>
+        </div>
+        <footer>
+          <strong id="self"></strong><button id="logout">Sign out</button>
+        </footer>
+      </aside>
+      <main>
+        <header>
+          <button id="menu" aria-label="Conversations">☰</button
+          ><strong id="title"></strong><small id="status"></small>
+        </header>
+        <section id="feed">
+          <button class="light" id="older">Load earlier messages</button>
+          <div id="messages" role="log"></div>
+        </section>
+        <div id="typing"></div>
+        <div id="notice" role="alert"></div>
+        <form id="composer">
+          <textarea
+            rows="2"
+            maxlength="4000"
+            aria-label="Message"
+            placeholder="Write a message…"
+          ></textarea
+          ><button>Send ↑</button>
+        </form>
+      </main>
+    </div>
+    <dialog>
+      <form id="create">
+        <h2>Create a public room</h2>
+        <input
+          required
+          placeholder="room-name"
+          pattern="[a-z][a-z0-9_\-]{1,23}"
+        /><button>Create</button>
+        <button type="button" class="light">Cancel</button>
+      </form>
+    </dialog>
+    <script src="/app.js"></script>
+  </body>
+</html>

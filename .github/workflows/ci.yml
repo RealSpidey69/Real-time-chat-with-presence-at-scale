@@ -1,0 +1,24 @@
+name: Three-replica chat
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  chat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: |
+          printf 'DB_PASSWORD=%s\nJWT_SECRET=%s\n' "$(openssl rand -hex 24)" "$(openssl rand -hex 32)" > .env
+          docker compose up -d --build
+          curl --retry 20 --retry-all-errors --retry-delay 2 -fsS http://127.0.0.1:8080/ > /dev/null
+      - run: npm test
+      - if: failure()
+        run: docker compose logs --tail 50
+      - if: always()
+        run: docker compose down

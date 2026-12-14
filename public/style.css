@@ -1,0 +1,269 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font: 15px/1.5 system-ui;
+  color: #192f39;
+  background: #eff4f3;
+}
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 15px;
+}
+button {
+  background: #096c5d;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+button:hover {
+  filter: brightness(1.12);
+}
+.light {
+  background: #e3f2ed;
+  color: #126455;
+}
+small,
+p,
+#typing {
+  color: #61757c;
+}
+input {
+  width: 100%;
+  display: block;
+  border: 1px solid #ceddda;
+  margin: 6px 0 12px;
+}
+label {
+  display: block;
+  font-weight: 600;
+  margin-top: 20px;
+}
+#auth,
+dialog {
+  background: white;
+  border: none;
+  border-radius: 22px;
+  width: min(92%, 430px);
+  padding: 36px;
+  box-shadow: 0 20px 80px #172f3614;
+}
+#auth {
+  margin: 9vh auto;
+}
+#auth button {
+  width: 100%;
+  margin-top: 12px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 23px;
+  font-weight: 750;
+  letter-spacing: -1px;
+}
+.brand i {
+  background: #68eac1;
+  color: #183d3c;
+  font: bold 32px/36px system-ui;
+  text-align: center;
+  width: 36px;
+  border-radius: 12px;
+}
+#chat:not([hidden]) {
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  height: 100dvh;
+}
+aside {
+  min-height: 0;
+  background: #132d33;
+  color: #ecffff;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 16px;
+  gap: 20px;
+}
+.directory {
+  overflow: auto;
+  flex: 1;
+}
+h3 {
+  color: #9ab9be;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-size: 11px;
+  margin: 22px 12px 12px;
+}
+aside button {
+  background: none;
+  font-weight: 500;
+  text-align: left;
+  color: #d2e5e6;
+}
+nav button {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+nav button:hover,
+nav .active {
+  background: #285057;
+  color: white;
+}
+nav .unread {
+  color: #76f4c9;
+  font-weight: 800;
+}
+#add {
+  float: right;
+  padding: 0;
+  font-size: 20px;
+  line-height: 14px;
+}
+footer,
+header,
+#composer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+footer {
+  justify-content: space-between;
+  border-top: 1px solid #ffffff26;
+  padding-top: 16px;
+  flex-wrap: wrap;
+}
+#self {
+  overflow-wrap: anywhere;
+}
+#logout {
+  font-size: 13px;
+  padding: 0;
+}
+main {
+  background: white;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+header {
+  padding: 22px 5%;
+  border-bottom: 1px solid #e0e9ea;
+  font-size: 18px;
+}
+#status {
+  margin-left: auto;
+  font-size: 12px;
+}
+#feed {
+  flex: 1;
+  overflow: auto;
+  padding: 12px 5%;
+}
+#older {
+  margin: 8px auto;
+}
+#older:not([hidden]) {
+  display: block;
+}
+article {
+  max-width: min(80%, 640px);
+  width: fit-content;
+  margin: 18px 0;
+  overflow-wrap: anywhere;
+}
+article div {
+  background: #eef3f6;
+  border-radius: 4px 16px 16px;
+  padding: 11px 16px;
+  white-space: pre-wrap;
+  margin-top: 4px;
+}
+.mine {
+  margin-left: auto;
+  text-align: right;
+}
+.mine div {
+  color: white;
+  background: #126b60;
+  text-align: left;
+  border-radius: 16px 4px 16px 16px;
+}
+article small {
+  font-size: 12px;
+}
+#typing,
+#notice {
+  padding: 0 5%;
+  font-size: 13px;
+}
+#typing {
+  min-height: 24px;
+}
+[role="alert"] {
+  color: #a53926;
+}
+#composer {
+  margin: 10px 5% 24px;
+  border: 1px solid #ccdada;
+  padding: 8px;
+  border-radius: 16px;
+}
+textarea {
+  resize: none;
+  min-width: 0;
+  flex: 1;
+}
+#menu {
+  display: none;
+}
+.online {
+  color: #66e6ad;
+}
+#messages > p {
+  text-align: center;
+  padding: 10vh 0;
+}
+@media (max-width: 720px) {
+  #chat:not([hidden]) {
+    display: block;
+  }
+  aside {
+    display: none;
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+  }
+  aside.open {
+    display: flex;
+  }
+  main {
+    height: 100%;
+  }
+  #menu {
+    display: block;
+    padding: 6px 10px;
+  }
+  header {
+    font-size: 15px;
+  }
+  #title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
